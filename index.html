@@ -406,6 +406,49 @@ section {
 }
 
 /* ===========================
+   FILMS CONFIDENTIELS (fin de « Mon travail »)
+=========================== */
+.vault {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  border: 1px solid rgba(255,255,255,.08);
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.vault-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.vault-text p { font-size: .95rem; color: var(--fg-muted); line-height: 1.75; }
+.vault-cta {
+  display: inline-block; margin-top: 1.4rem;
+  font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--lime); text-decoration: none;
+  border-bottom: 1px solid rgba(170,255,69,.35); padding-bottom: .2rem;
+}
+.vault-cta:hover { border-bottom-color: var(--lime); }
+.vault-tiles { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+.vault-tile {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.06);
+  display: flex; align-items: flex-end; padding: .8rem .9rem;
+  font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg);
+}
+.vault-tile::before {
+  content: ""; position: absolute; inset: -20%;
+  background: var(--g); filter: blur(28px); opacity: .55; z-index: 0;
+}
+.vault-tile span, .vault-tile svg { position: relative; z-index: 1; }
+.vault-tile svg { position: absolute; top: .8rem; right: .9rem; width: 16px; height: 16px; color: rgba(232,232,226,.7); }
+@media (max-width: 860px) { .vault { grid-template-columns: 1fr; } }
+
+/* ===========================
    CE QUE L'IA PEUT FAIRE (menu par étape)
 =========================== */
 #ia-prod { padding-top: var(--gap); }
@@ -498,6 +541,7 @@ section {
    CLIENTS
 =========================== */
 #clients {
+  text-align: center;
   padding: clamp(2.5rem, 5vw, 4rem) 0;
   border-top: 1px solid rgba(255,255,255,.06);
   border-bottom: 1px solid rgba(255,255,255,.06);
@@ -522,6 +566,7 @@ section {
 
 .clients-list {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 1.2rem;
   flex-wrap: wrap;
@@ -546,7 +591,13 @@ section {
 
 /* Coupure de ligne maîtrisée : sur mobile, la barre passe en 2 lignes
    équilibrées (4 + 3), sans jamais laisser un point en bord de ligne. */
-.clients-break { display: none; }
+.clients-break, .clients-break-desk { display: none; }
+/* Sur grand écran : 2 lignes (5 + 4), centrées, sans point en bord de ligne */
+@media (min-width: 861px) {
+  .clients-break-desk { display: block; flex-basis: 100%; height: 0; }
+  .clients-list { row-gap: .3rem; }
+  .clients-dot--split-desk { display: none; }
+}
 
 /* ===========================
    QUI JE SUIS
@@ -1078,6 +1129,20 @@ section {
         <p class="piece-body">Grand Nord, aurores boréales, rennes, golden hour, effets spéciaux... Un film dont le tournage coûterait plusieurs millions, que j'ai réalisé tout seul. La vraie prouesse technique&nbsp;? Que personne ne devine que c'est de l'IA.</p>
       </div>
     </article>
+    <!-- Films sous confidentialité -->
+    <div class="vault">
+      <div class="vault-text">
+        <h3 class="vault-title">Et tous ceux que je ne peux pas montrer<span class="lime">.</span></h3>
+        <p>Ce que vous voyez ici n'est qu'une partie de mon travail. La plupart de mes films sont réalisés pour l'industrie, la défense, l'aéronautique ou la santé, sous confidentialité&nbsp;: je n'ai pas le droit de les diffuser publiquement. Je vous les montre volontiers, sur demande.</p>
+        <a href="#contact" class="vault-cta">Demander à les voir →</a>
+      </div>
+      <div class="vault-tiles" aria-hidden="true">
+        <div class="vault-tile" style="--g:radial-gradient(circle at 30% 40%, #3a4a2a, transparent 60%), radial-gradient(circle at 80% 70%, #1c2a36, transparent 60%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Défense</span></div>
+        <div class="vault-tile" style="--g:radial-gradient(circle at 70% 30%, #2b3f5c, transparent 60%), radial-gradient(circle at 20% 80%, #3c3c46, transparent 60%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Aéronautique</span></div>
+        <div class="vault-tile" style="--g:radial-gradient(circle at 40% 60%, #4a3826, transparent 60%), radial-gradient(circle at 85% 20%, #2a2a2a, transparent 60%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Industrie</span></div>
+        <div class="vault-tile" style="--g:radial-gradient(circle at 60% 50%, #23433f, transparent 60%), radial-gradient(circle at 15% 25%, #2c3340, transparent 60%)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Santé</span></div>
+      </div>
+    </div>
   </section>
 
   <!-- CE QUE L'IA PEUT FAIRE POUR VOTRE PRODUCTION -->
@@ -1182,7 +1247,8 @@ section {
       <span>Alstom</span>
       <span class="clients-dot">·</span>
       <span>ArianeGroup</span>
-      <span class="clients-dot">·</span>
+      <span class="clients-dot clients-dot--split-desk">·</span>
+      <i class="clients-break-desk" aria-hidden="true"></i>
       <span>Vinci</span>
       <span class="clients-dot clients-dot--split">·</span>
       <i class="clients-break" aria-hidden="true"></i>
@@ -1400,7 +1466,7 @@ document.querySelector('.footer-mentions')?.addEventListener('click', () => {
 });
 
 const revealEls = document.querySelectorAll(
-  '.hero-content, .section-intro, .section-title, .piece, .apporte-item, .clients-list, .about-grid, .contact-inner, .faq-list, .methode-promesse'
+  '.hero-content, .section-intro, .section-title, .piece, .apporte-item, .clients-list, .about-grid, .contact-inner, .faq-list, .methode-promesse, .vault'
 );
 revealEls.forEach(el => el.classList.add('reveal'));
 
