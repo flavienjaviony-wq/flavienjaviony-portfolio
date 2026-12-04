@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flavien Javiony, Réalisateur IA · Paris</title>
-  <meta name="description" content="Réalisateur IA basé en Île-de-France. Films publicitaires, films d'ouverture, motion design. L'émotion d'abord. L'IA ensuite.">
+  <title>Flavien Javiony, Réalisateur IA · Monteur truquiste</title>
+  <meta name="description" content="Monteur truquiste depuis dix ans, aujourd'hui réalisateur et spécialiste IA. Films, plans retouchés, motion design, pour les agences et les boîtes de production. Île-de-France.">
   <link rel="canonical" href="https://flavienjaviony.com/">
   <meta property="og:title" content="Flavien Javiony, Réalisateur IA">
   <meta property="og:description" content="L'émotion d'abord. L'IA ensuite.">
@@ -406,6 +406,95 @@ section {
 }
 
 /* ===========================
+   CE QUE L'IA PEUT FAIRE (menu par étape)
+=========================== */
+#ia-prod { padding-top: var(--gap); }
+.ia-lead {
+  font-size: clamp(.95rem, 1.4vw, 1.05rem);
+  color: var(--fg-muted);
+  max-width: 40rem;
+  line-height: 1.75;
+  margin: -.75rem 0 clamp(1.75rem, 3vw, 2.5rem);
+}
+.ia-grid { grid-template-columns: repeat(4, 1fr); }
+.ia-etape {
+  display: block;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin: -.45rem 0 .8rem;
+}
+.ia-cta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-size: .95rem;
+  color: var(--fg-muted);
+}
+.ia-cta a { color: var(--lime); text-decoration: none; border-bottom: 1px solid rgba(170,255,69,.35); }
+.ia-cta a:hover { border-bottom-color: var(--lime); }
+@media (max-width: 1024px) { .ia-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px)  { .ia-grid { grid-template-columns: 1fr; } .ia-lead { margin-top: -.5rem; } }
+
+/* ===========================
+   GRILLES 4 COLONNES (valeur ajoutée, méthode)
+=========================== */
+.apporte-grid.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1024px) { .apporte-grid.grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px)  { .apporte-grid.grid-4 { grid-template-columns: 1fr; } }
+
+/* ===========================
+   COMMENT ON TRAVAILLE
+=========================== */
+#methode { padding-top: var(--gap); }
+.methode-promesse {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.4;
+}
+
+/* ===========================
+   FAQ
+=========================== */
+#faq { padding-top: var(--gap); }
+.faq-list { max-width: 48rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.faq-item { border-top: 1px solid rgba(255,255,255,.08); }
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.35rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.3;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--lime);
+  flex-shrink: 0;
+  transition: transform .25s ease;
+}
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+.faq-item p {
+  font-size: .95rem;
+  color: var(--fg-muted);
+  line-height: 1.75;
+  max-width: 42rem;
+  padding: 0 0 1.5rem;
+}
+@media (prefers-reduced-motion: reduce) { .faq-item summary::after { transition: none; } }
+
+/* ===========================
    CLIENTS
 =========================== */
 #clients {
@@ -672,6 +761,25 @@ section {
   flex-wrap: wrap;
 }
 
+
+/* ===========================
+   MENTIONS LÉGALES
+=========================== */
+#mentions { width: var(--col); margin: 0 auto; padding: 0 0 2.5rem; }
+#mentions summary {
+  list-style: none; cursor: pointer;
+  font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--fg-muted); padding: .5rem 0;
+}
+#mentions summary::-webkit-details-marker { display: none; }
+#mentions summary:hover, #mentions[open] summary { color: var(--fg); }
+#mentions summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+.mentions-body { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem 3rem; padding-top: 1rem; max-width: 52rem; }
+.mentions-body h3 { font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--fg); margin-bottom: .4rem; }
+.mentions-body p { font-size: .82rem; color: var(--fg-muted); line-height: 1.7; }
+.mentions-body a { color: var(--fg-muted); }
+@media (max-width: 860px) { .mentions-body { grid-template-columns: 1fr; } }
+
 #footer p {
   font-size: .75rem;
   color: var(--fg-muted);
@@ -872,9 +980,9 @@ section {
     <video autoplay muted loop playsinline preload="none" poster="assets/hero-poster.webp" class="hero-bg" data-src="assets/video-hero.mp4" data-src-mobile="assets/video-hero-mobile.mp4"></video>
     <div class="hero-scrim"></div>
     <div class="hero-content">
-      <p class="hero-overtitle"><span class="lime">●</span> Réalisateur IA · Monteur vidéo</p>
+      <p class="hero-overtitle"><span class="lime">●</span> Réalisateur IA · Monteur truquiste</p>
       <h1 class="hero-title">L'émotion d'abord. <em>L'IA ensuite</em><span class="lime">.</span></h1>
-      <p class="hero-subtitle">Réalisateur IA et monteur. Films institutionnels et publicitaires pour les agences et les grandes marques.</p>
+      <p class="hero-subtitle">Monteur truquiste depuis dix ans, aujourd'hui réalisateur et spécialiste IA. Pour les agences, les boîtes de production et les grandes marques.</p>
       <div class="hero-actions">
         <button class="btn-primary" data-vimeo-src="https://player.vimeo.com/video/1202658861?autoplay=1&title=0&byline=0&portrait=0&dnt=1">▶ Voir le showreel</button>
         <a href="#travail" class="hero-link">Voir le travail ↓</a>
@@ -904,24 +1012,8 @@ section {
       </div>
     </article>
 
-    <!-- Pièce 02 -->
+    <!-- Pièce 02 · Sage -->
     <article class="piece piece--normal">
-      <div class="piece-media">
-        <div class="piece-visual">
-          <img src="assets/volvo-poster.webp" alt="Volvo, Even Santa Wants It, film publicitaire IA" loading="lazy">
-          <button class="btn-play" data-vimeo-src="https://player.vimeo.com/video/1202656020?h=170b49e089&autoplay=1&title=0&byline=0&portrait=0&dnt=1" aria-label="Lire Volvo, Even Santa Wants It">▶ Lecture</button>
-        </div>
-        <p class="piece-specs">45 s · Scope 2.39 · Réalisation et montage · Film spéculatif, non commandé</p>
-      </div>
-      <div class="piece-text">
-        <h3 class="piece-title">Volvo, Even Santa Wants It</h3>
-        <p class="piece-accroche piece-accroche--tight">Une fiction publicitaire Volvo, conçue et réalisée 100&nbsp;% IA, de A à Z.</p>
-        <p class="piece-body">Grand Nord, aurores boréales, rennes, golden hour, effets spéciaux... Un film dont le tournage coûterait plusieurs millions, que j'ai réalisé tout seul. La vraie prouesse technique&nbsp;? Que personne ne devine que c'est de l'IA.</p>
-      </div>
-    </article>
-
-    <!-- Pièce 02 -->
-    <article class="piece piece--reverse">
       <div class="piece-media">
         <div class="piece-visual">
           <img src="assets/sage-poster.webp" alt="Sage, film d'ouverture La Géode" loading="lazy">
@@ -936,10 +1028,10 @@ section {
       </div>
     </article>
 
-    <!-- Pièce 04 · Vendesia
+    <!-- Pièce 03 · Vendesia
          Lecture pilotée par data-vimeo ci-dessous (ex. https://vimeo.com/123456789 ou https://vimeo.com/123456789/abcdef1234).
          Si data-vimeo est vide, la mention « Extrait visible sur demande » s'affiche à la place du bouton « ▶ Lecture ». -->
-    <article class="piece piece--normal">
+    <article class="piece piece--reverse">
       <div class="piece-media">
         <div class="piece-visual" data-vimeo="https://vimeo.com/1231582428/f714fea9ed" data-vimeo-label="Lire l'extrait Vendesia, découverte de la Vendée">
           <img src="assets/vendesia-poster.webp" alt="Vendesia, installation muséale permanente en IA" loading="lazy">
@@ -954,10 +1046,10 @@ section {
       </div>
     </article>
 
-    <!-- Pièce 05 · Alstom, InnoTrans 2026
+    <!-- Pièce 04 · Alstom, InnoTrans 2026
          Pas encore de vidéo : pour activer la lecture, coller le lien Vimeo dans data-vimeo ci-dessous
          (ex. https://vimeo.com/123456789 ou https://vimeo.com/123456789/abcdef1234). -->
-    <article class="piece piece--reverse">
+    <article class="piece piece--normal">
       <div class="piece-media">
         <div class="piece-visual" data-vimeo="" data-vimeo-label="Lire l'extrait Alstom, InnoTrans 2026">
           <img src="assets/alstom-poster.webp" alt="Stand Alstom au salon InnoTrans de Berlin : une rame exposée et un grand écran d'accueil" loading="lazy">
@@ -971,12 +1063,88 @@ section {
         <p class="piece-body">Pour le stand Alstom, j'ai participé aux films, aux applications et à la borne d'accueil. D'un côté, des trains photoréalistes fidèles au détail près. De l'autre, un univers de particules lumineuses, entre 3D et motion design. La vraie difficulté&nbsp;? Changer de registre sans jamais perdre la marque.</p>
       </div>
     </article>
+    <!-- Pièce 05 · Volvo (film spéculatif, passé en dernier) -->
+    <article class="piece piece--reverse">
+      <div class="piece-media">
+        <div class="piece-visual">
+          <img src="assets/volvo-poster.webp" alt="Volvo, Even Santa Wants It, film publicitaire IA" loading="lazy">
+          <button class="btn-play" data-vimeo-src="https://player.vimeo.com/video/1202656020?h=170b49e089&autoplay=1&title=0&byline=0&portrait=0&dnt=1" aria-label="Lire Volvo, Even Santa Wants It">▶ Lecture</button>
+        </div>
+        <p class="piece-specs">45 s · Scope 2.39 · Réalisation et montage · Film spéculatif, non commandé</p>
+      </div>
+      <div class="piece-text">
+        <h3 class="piece-title">Volvo, Even Santa Wants It</h3>
+        <p class="piece-accroche piece-accroche--tight">Une fiction publicitaire Volvo, conçue et réalisée 100&nbsp;% IA, de A à Z.</p>
+        <p class="piece-body">Grand Nord, aurores boréales, rennes, golden hour, effets spéciaux... Un film dont le tournage coûterait plusieurs millions, que j'ai réalisé tout seul. La vraie prouesse technique&nbsp;? Que personne ne devine que c'est de l'IA.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- CE QUE L'IA PEUT FAIRE POUR VOTRE PRODUCTION -->
+  <section id="ia-prod">
+    <h2 class="section-title">Ce que l'IA peut faire pour votre production<span class="lime">.</span></h2>
+    <p class="ia-lead">Parfois un film entier, parfois quelques plans qu'on ne peut pas tourner, parfois une retouche que personne ne verra. L'IA peut intervenir à chaque étape.</p>
+    <div class="apporte-grid ia-grid">
+      <div class="apporte-item">
+        <span class="apporte-num">01</span>
+        <span class="ia-etape">Avant le tournage</span>
+        <h3>Gagner l'appel d'offres</h3>
+        <p>Moodboards, maquettes animées, prévisualisations&nbsp;: montrer le film à votre client avant même qu'il existe.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">02</span>
+        <span class="ia-etape">Pendant le tournage</span>
+        <h3>Les plans impossibles</h3>
+        <p>Un lieu inaccessible, une scène trop chère, un décor qui n'existe pas&nbsp;: je les crée et je les raccorde à vos rushs.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">03</span>
+        <span class="ia-etape">En post-production</span>
+        <h3>Pas besoin de retourner</h3>
+        <p>Un plan raté&nbsp;? Un objet à retirer, une tenue à corriger, un décor à prolonger, un cadre à élargir, une 3D à rendre photoréaliste. Il se rattrape en post-production.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">04</span>
+        <span class="ia-etape">Après la livraison</span>
+        <h3>Faire vivre le film</h3>
+        <p>Boucles pour salons et showrooms, habillage motion, déclinaisons de formats, sous-titres et versions traduites, avatars.</p>
+      </div>
+    </div>
+    <p class="ia-cta">Vous ne savez pas encore ce que l'IA peut faire chez vous&nbsp;? <a href="#contact">Parlons-en</a>.</p>
+  </section>
+
+  <!-- COMMENT ON TRAVAILLE -->
+  <section id="methode">
+    <h2 class="section-title">Comment on travaille<span class="lime">.</span></h2>
+    <div class="apporte-grid grid-4">
+      <div class="apporte-item">
+        <span class="apporte-num">01</span>
+        <h3>On en parle</h3>
+        <p>Votre film, votre client, votre délai. Quelques minutes suffisent pour savoir si l'IA est la bonne réponse, et je vous le dis franchement quand elle ne l'est pas.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">02</span>
+        <h3>Un plan test</h3>
+        <p>Je commence par un plan de votre projet. Vous jugez sur pièce avant de lancer la suite.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">03</span>
+        <h3>La production</h3>
+        <p>Je fabrique, je monte, je vous montre. Les retours se font comme sur un montage classique.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">04</span>
+        <h3>La livraison</h3>
+        <p>Une image finie et étalonnée, aux formats de diffusion. Sous votre nom si vous le souhaitez.</p>
+      </div>
+    </div>
+    <p class="methode-promesse">On commence toujours par un plan test. Vous voyez avant de vous engager.</p>
   </section>
 
   <!-- CE QUE J'APPORTE -->
   <section id="apporte">
     <h2 class="section-title">Ma valeur ajoutée<span class="lime">.</span></h2>
-    <div class="apporte-grid">
+    <div class="apporte-grid grid-4">
       <div class="apporte-item">
         <span class="apporte-num">01</span>
         <h3>Réalisateur IA</h3>
@@ -985,12 +1153,17 @@ section {
       <div class="apporte-item">
         <span class="apporte-num">02</span>
         <h3>Post-production complète</h3>
-        <p>Monteur truquiste de formation. Montage, motion design, VFX, étalonnage&nbsp;: je livre une image finie, broadcast-ready.</p>
+        <p>Monteur truquiste depuis dix ans. Montage, motion design, VFX, étalonnage&nbsp;: je livre une image finie, prête à diffuser.</p>
       </div>
       <div class="apporte-item">
         <span class="apporte-num">03</span>
         <h3>Un seul interlocuteur</h3>
         <p>De la pré-prod à la livraison finale, tout passe par moi. Aucune chaîne de sous-traitants à coordonner pour vos équipes.</p>
+      </div>
+      <div class="apporte-item">
+        <span class="apporte-num">04</span>
+        <h3>Discret</h3>
+        <p>Je travaille pour vous, sous votre nom. Vos clients restent vos clients.</p>
       </div>
     </div>
   </section>
@@ -1003,16 +1176,21 @@ section {
       <span class="clients-dot">·</span>
       <span>Safran</span>
       <span class="clients-dot">·</span>
-      <span>Alstom</span>
-      <span class="clients-dot">·</span>
-      <span>Sage</span>
+      <span>Thales</span>
       <span class="clients-dot clients-dot--split">·</span>
       <i class="clients-break" aria-hidden="true"></i>
-      <span>Vendesia</span>
+      <span>Alstom</span>
       <span class="clients-dot">·</span>
-      <span>Thales</span>
+      <span>ArianeGroup</span>
       <span class="clients-dot">·</span>
+      <span>Vinci</span>
+      <span class="clients-dot clients-dot--split">·</span>
+      <i class="clients-break" aria-hidden="true"></i>
       <span>Bombardier</span>
+      <span class="clients-dot">·</span>
+      <span>Sage</span>
+      <span class="clients-dot">·</span>
+      <span>Vendesia</span>
     </div>
     <p class="clients-note">Films sous confidentialité, visibles sur demande</p>
   </section>
@@ -1031,11 +1209,38 @@ section {
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="faq">
+    <h2 class="section-title">Les questions qu'on me pose<span class="lime">.</span></h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Est-ce que ça se voit que c'est de l'IA&nbsp;?</summary>
+        <p>Tout mon travail consiste à ce que ça ne se voie pas. Chaque plan repasse par mes mains de truquiste&nbsp;: retouche, étalonnage, raccords. Et si un plan ne tient pas la route, je vous le dis.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Peut-on faire des retours&nbsp;?</summary>
+        <p>Oui, comme sur un montage classique. Certains retours se règlent en quelques minutes, d'autres demandent de refaire un plan&nbsp;: je vous dis à chaque fois ce qui est simple et ce qui ne l'est pas.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Combien de temps, et combien ça coûte&nbsp;?</summary>
+        <p>Ça dépend du nombre de plans et de leur complexité. Je facture à la journée, outils compris, et le devis annoncé est le devis payé&nbsp;: pas de rallonge en cours de route. Décrivez-moi votre projet, je vous réponds sous 48&nbsp;h.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Nos images restent-elles confidentielles&nbsp;?</summary>
+        <p>Je travaille régulièrement pour l'industrie et la défense, et rien n'est montré sans votre accord. Bon à savoir&nbsp;: les outils d'IA en ligne traitent les images sur leurs serveurs. Si votre projet ne le permet pas, on en parle avant de commencer.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Et les droits d'utilisation&nbsp;?</summary>
+        <p>Ils dépendent des conditions de chaque outil d'IA. Je vous indique les outils utilisés sur votre projet, pour que vous ou votre service juridique puissiez vérifier en toute transparence.</p>
+      </details>
+    </div>
+  </section>
+
   <!-- CONTACT -->
   <section id="contact">
     <div class="contact-inner">
       <h2 class="section-title section-title--contact">Et si on travaillait ensemble&nbsp;<span class="lime">?</span></h2>
-      <p class="contact-sub">Réponse sous 48&nbsp;h. Format, échéance, client final si possible.</p>
+      <p class="contact-sub">Réponse sous 48&nbsp;h. Un projet précis ou juste une question sur l'IA&nbsp;: les deux me vont.</p>
       <form action="https://formspree.io/f/xkolgjwd" method="POST" class="contact-form" id="contact-form" novalidate>
         <div class="form-field">
           <label for="name">Nom</label>
@@ -1048,8 +1253,8 @@ section {
           <p class="field-error" id="email-error" hidden></p>
         </div>
         <div class="form-field">
-          <label for="message">Votre projet</label>
-          <textarea id="message" name="message" placeholder="Quelques lignes sur ce que vous avez en tête." rows="5" required aria-describedby="message-error"></textarea>
+          <label for="message">Votre projet ou votre question</label>
+          <textarea id="message" name="message" placeholder="Format, échéance, client final si possible. Ou simplement ce que vous aimeriez essayer avec l'IA." rows="5" required aria-describedby="message-error"></textarea>
           <p class="field-error" id="message-error" hidden></p>
         </div>
         <!-- Anti-spam : champ piège invisible (Formspree ignore les envois où _gotcha est rempli) -->
@@ -1076,9 +1281,33 @@ section {
 
   <!-- FOOTER -->
   <footer id="footer">
-    <p>Flavien Javiony, Réalisateur IA © 2026</p>
+    <p>Flavien Javiony, Réalisateur IA · Monteur truquiste © 2026</p>
+    <a href="#mentions" class="footer-top footer-mentions">Mentions légales</a>
     <a href="#" class="footer-top">Retour en haut ↑</a>
   </footer>
+
+  <!-- MENTIONS LÉGALES -->
+  <details id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="mentions-body">
+      <div>
+        <h3>Éditeur</h3>
+        <p>Flavien Javiony, entrepreneur individuel (micro-entreprise)<br>SIRET&nbsp;: 131&nbsp;571&nbsp;044&nbsp;00018<br>Contact&nbsp;: <a href="mailto:flavien.javiony@gmail.com">flavien.javiony@gmail.com</a><br>Directeur de la publication&nbsp;: Flavien Javiony</p>
+      </div>
+      <div>
+        <h3>Hébergement</h3>
+        <p>Cloudflare, Inc.<br>101 Townsend St, San Francisco, CA 94107, États-Unis<br>+1 (650) 319-8930</p>
+      </div>
+      <div>
+        <h3>Données personnelles</h3>
+        <p>Les informations envoyées par le formulaire de contact transitent par Formspree et servent uniquement à vous répondre. Elles ne sont ni revendues ni transmises. Pour les faire supprimer, écrivez-moi.</p>
+      </div>
+      <div>
+        <h3>Propriété des contenus</h3>
+        <p>Les films et images présentés appartiennent à Flavien Javiony ou à ses clients. Toute reproduction sans accord préalable est interdite.</p>
+      </div>
+    </div>
+  </details>
 
   <!-- LIGHTBOX MODALE -->
   <div id="modal" class="modal" role="dialog" aria-modal="true" aria-label="Lecteur vidéo" hidden>
@@ -1164,8 +1393,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 /* ===========================
    SCROLL REVEAL
 =========================== */
+// Mentions légales : le lien du pied de page ouvre le bloc
+document.querySelector('.footer-mentions')?.addEventListener('click', () => {
+  const m = document.getElementById('mentions');
+  if (m) m.open = true;
+});
+
 const revealEls = document.querySelectorAll(
-  '.hero-content, .section-intro, .section-title, .piece, .apporte-item, .clients-list, .about-grid, .contact-inner'
+  '.hero-content, .section-intro, .section-title, .piece, .apporte-item, .clients-list, .about-grid, .contact-inner, .faq-list, .methode-promesse'
 );
 revealEls.forEach(el => el.classList.add('reveal'));
 
